@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С Новым годом!</title>
+<style>
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: linear-gradient(180deg, #1b2a49 0%, #3b5998 100%);
+    font-family: Arial, sans-serif;
+  }
+  .snowflake {
+    position: fixed;
+    top: -20px;
+    color: #fff;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 5;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  .garland {
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 6px;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; text-shadow: 0 0 12px #ffd700; }
+    50%      { opacity: 0.35; text-shadow: none; }
+  }
+
+  .greeting {
+    text-align: center;
+    margin-top: 2vh;
+  }
+
+  /* ===== ЁЛКА ===== */
+  .tree {
+    position: relative;
+    width: 560px;              /* ширина ёлки */
+    height: 520px;             /* высота ёлки */
+    margin: 3vh auto 40px;
+    filter: drop-shadow(0 0 25px rgba(0, 255, 140, 0.35));
+    animation: sway 4s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1deg); }
+    50%      { transform: rotate(1deg); }
+  }
+
+  /* ярусы веток — треугольники со скруглённым низом */
+  .tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #2e8b57 0%, #1c5c3a 100%);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .tier1 { width: 220px; height: 170px; top: 40px;  z-index: 3; }
+  .tier2 { width: 360px; height: 190px; top: 170px; z-index: 2; }
+  .tier3 { width: 560px; height: 210px; top: 310px; z-index: 1; }
+
+  /* ствол */
+  .trunk {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 500px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(90deg, #5a3a1a 0%, #7a4f24 50%, #5a3a1a 100%);
+    border-radius: 6px;
+  }
+
+  /* звезда на макушке */
+  .star {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700, 0 0 40px #ffae00;
+    animation: starPulse 1.5s ease-in-out infinite;
+    z-index: 4;
+  }
+  @keyframes starPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50%      { transform: translateX(-50%) scale(1.2); }
+  }
+
+  /* шарики-украшения */
+  .ball {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+    animation: ballBlink 1s ease-in-out infinite;
+    z-index: 3;
+  }
+  .ball:nth-child(odd)  { animation-duration: 1.4s; }
+  .ball:nth-child(3n)   { animation-duration: 0.8s; }
+  @keyframes ballBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  /* позиции шариков на ветках */
+  .b1  { top: 90px;  left: 250px; background: red;    color: red; }
+  .b2  { top: 130px; left: 320px; background: gold;   color: gold; }
+  .b3  { top: 100px; left: 180px; background: blue;   color: #4d9fff; }
+  .b4  { top: 220px; left: 150px; background: red;    color: red; }
+  .b5  { top: 260px; left: 260px; background: gold;   color: gold; }
+  .b6  { top: 225px; left: 360px; background: violet; color: #c77dff; }
+  .b7  { top: 300px; left: 100px; background: gold;   color: gold; }
+  .b8  { top: 350px; left: 220px; background: blue;   color: #4d9fff; }
+  .b9  { top: 320px; left: 420px; background: red;    color: red; }
+  .b10 { top: 400px; left: 300px; background: violet; color: #c77dff; }
+  .b11 { top: 420px; left: 170px; background: gold;   color: gold; }
+  .b12 { top: 430px; left: 440px; background: blue;   color: #4d9fff; }
+</style>
+</head>
+<body>
+
+<div class="garland">🔴🟡🔵🟢🔴🟡🔵🟢🔴🟡</div>
+
+<div class="greeting">
+  <h5 style="color: rgba(226, 43, 43, 0.603); font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: larger;">С Новым годом</h5>
+
+  <h5 style="color: rgba(43, 214, 226, 0.562); font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: larger;">
+    Поздравляю вас с Новым годом! Желаю счастья, здоровья
+  </h5>
+
+  <h1 style="color: rgba(43, 214, 226, 0.562); font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;">
+    благополучия и денег
+  </h1>
+
+  <h1 style="color: rgba(43, 214, 226, 0.562); font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;">
+    а в особенности мира над головой
+  </h1>
+</div>
+
+<div class="tree">
+  <div class="star">★</div>
+  <div class="tier tier1"></div>
+  <div class="tier tier2"></div>
+  <div class="tier tier3"></div>
+  <div class="trunk"></div>
+
+  <div class="ball b1"></div>
+  <div class="ball b2"></div>
+  <div class="ball b3"></div>
+  <div class="ball b4"></div>
+  <div class="ball b5"></div>
+  <div class="ball b6"></div>
+  <div class="ball b7"></div>
+  <div class="ball b8"></div>
+  <div class="ball b9"></div>
+  <div class="ball b10"></div>
+  <div class="ball b11"></div>
+  <div class="ball b12"></div>
+</div>
+
+<script>
+const symbols = ["❄", "❅", "❆", "*"];
+const count = 60;
+
+for (let i = 0; i < count; i++) {
+  const flake = document.createElement("div");
+  flake.className = "snowflake";
+  flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = 10 + Math.random() * 24 + "px";
+  flake.style.opacity = 0.4 + Math.random() * 0.6;
+  flake.style.animationDuration = 5 + Math.random() * 10 + "s";
+  flake.style.animationDelay = -Math.random() * 15 + "s";
+
+  document.body.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
