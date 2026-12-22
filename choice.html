@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выбор открытки</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+   body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #2c3e50;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+
+  background-color: #edf3ff;
+  background-image: url("mainback.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+
+    .subtitle {
+      color: #7f8c8d;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .variant {
+     display: block;
+      background: #ffffff;
+      border: 1px solid #e0e6ed;
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-decoration: none;
+      color: #2c3e50;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;  }
+
+    .variant:hover {
+      transform: scale(1.04);
+  border-color: #2c3e50;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Открытки Пульниковой Марии</h1>
+  <p class="subtitle">Выберите, какую открытку открыть</p>
+
+  <div class="list">
+    <a class="variant" href="pulnikova.html">Учителям</a>
+    <a class="variant" href="pulnikova_sasha.html">Саше</a>
+    <a class="variant" href="pulnikova_kira.html">Кире</a>
+  </div>
+
+  <a class="back" href="index.html" style="margin-top: 70px;">На главную</a>
+
+</body>
+</html>
