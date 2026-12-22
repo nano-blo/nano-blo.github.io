@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Новогодняя открытка — веточки ели</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #eef2f5; /* мягкий зимний оттенок */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Снег */
+    .snow-dot {
+      position: absolute;
+      top: -10px;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    /* Веточка ели: пучок из треугольников-иголок */
+    .branch {
+      position: absolute;
+      z-index: 2;
+    }
+
+    .needle {
+      position: absolute;
+      width: 0;
+      height: 0;
+      /* Треугольник через border */
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 24px solid #2e7d32; /* хвойный зелёный */
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    /* Разные позиции иголок внутри ветки, чтобы был объём */
+    .n1 { top: 0; left: 0; }
+    .n2 { top: 14px; left: -8px; }
+    .n3 { top: 14px; left: 8px; }
+    .n4 { top: 28px; left: -16px; }
+    .n5 { top: 28px; left: 0px; }
+    .n6 { top: 28px; left: 16px; }
+
+    /* Тень под веткой для объёма */
+    .branch::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 18px;
+      width: 40px;
+      height: 16px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 50%;
+      filter: blur(8px);
+      z-index: 1;
+    }
+
+    /* Позиционирование веток на фоне */
+    .b1 { top: 15%; left: 20%; transform: rotate(-15deg); }
+    .b2 { top: 30%; left: 35%; transform: rotate(10deg); }
+    .b3 { top: 55%; right: 22%; transform: rotate(5deg); }
+    .b4 { top: 70%; right: 36%; transform: rotate(-12deg); }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 56px;
+      border-radius: 24px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 440px;
+      z-index: 10;
+      position: relative;
+    }
+    h1 {
+      color: #b71c1c;
+      margin: 0 0 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    p {
+      color: #444;
+      line-height: 1.6;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Снег -->
+  <script>
+    const count = 60;
+    for (let i = 0; i < count; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('snow-dot');
+      dot.style.left = Math.random() * 100 + 'vw';
+      dot.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      dot.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(dot);
+    }
+  </script>
+
+  <!-- Веточки ели -->
+  <div class="branch b1">
+    <div class="needle n1"></div>
+    <div class="needle n2"></div>
+    <div class="needle n3"></div>
+    <div class="needle n4"></div>
+    <div class="needle n5"></div>
+    <div class="needle n6"></div>
+  </div>
+
+  <div class="branch b2">
+    <div class="needle n1"></div>
+    <div class="needle n2"></div>
+    <div class="needle n3"></div>
+    <div class="needle n4"></div>
+    <div class="needle n5"></div>
+    <div class="needle n6"></div>
+  </div>
+
+  <div class="branch b3">
+    <div class="needle n1"></div>
+    <div class="needle n2"></div>
+    <div class="needle n3"></div>
+    <div class="needle n4"></div>
+    <div class="needle n5"></div>
+    <div class="needle n6"></div>
+  </div>
+
+  <div class="branch b4">
+    <div class="needle n1"></div>
+    <div class="needle n2"></div>
+    <div class="needle n3"></div>
+    <div class="needle n4"></div>
+    <div class="needle n5"></div>
+    <div class="needle n6"></div>
+  </div>
+
+  <div class="card">
+    <h1>С наступающим новым годом! 🎄</h1>
+    <p>Хочу пожелать новом году все самое наилучшее и побольше радости. Спасибо большое за все, что вы, родители, сделали для нас.</p>
+  </div>
+</body>
+</html>
