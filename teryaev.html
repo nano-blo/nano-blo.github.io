@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      #codeRain {
+        position: fixed;
+        inset: 0;
+        z-index: 0;          /* позади заголовка */
+        pointer-events: none;
+        opacity: .8;
+      }
+      h1 {
+        position: relative;
+        z-index: 1;          /* текст всегда поверх дождя */
+      }
+    </style>
+</head>
+<body style="background-color: black;">
+  <canvas id="codeRain"></canvas>
+  <h1 style="color: chartreuse;font-family: monospace; text-align: center;margin-top: 200px;">  с новым годом 
+    искренне от души оч круто новый год любимый праздник ваще крутяк мандарины </h1>
+
+<script>
+(function () {
+  const cnv = document.getElementById("codeRain");
+  const ctx = cnv.getContext("2d");
+
+  let W, H, columns = [];
+  const FONT_SIZE = 16;
+
+  function resize() {
+    W = cnv.width = innerWidth;
+    H = cnv.height = innerHeight;
+    const count = Math.floor(W / FONT_SIZE);
+    columns = Array.from({ length: count }, () =>
+      Math.floor(Math.random() * -H / FONT_SIZE) // столбцы стартуют на разной высоте
+    );
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  function draw() {
+    // не стираем полностью, а затемняем — за символом тянется шлейф
+    ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.font = FONT_SIZE + "px monospace";
+
+    for (let i = 0; i < columns.length; i++) {
+      const symbol = Math.random() < 0.5 ? "0" : "1";
+      const x = i * FONT_SIZE;
+      const y = columns[i] * FONT_SIZE;
+
+      // редкая яркая «голова» капли, остальное — приглушённый зелёный
+      ctx.fillStyle = Math.random() < 0.08
+        ? "#b6ffb6"
+        : "rgba(80, 220, 80, 0.35)";
+      ctx.fillText(symbol, x, y);
+
+      columns[i]++;
+      if (y > H && Math.random() > 0.975) columns[i] = 0;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>
