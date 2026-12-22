@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новогодние открытки</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #2c3e50;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+
+  background-color: #edf3ff;
+  background-image: url("mainback.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: #7f8c8d;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .card {
+      display: block;
+      background: #ffffff;
+      border: 1px solid #e0e6ed;
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-decoration: none;
+      color: #2c3e50;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+  transform: scale(1.04);
+  border-color: #2c3e50;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+    
+
+    .card .emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .card .author {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .card .hint {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      color: #95a5a6;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #95a5a6;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Наши новогодние открытки!</h1>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>Сделано с любовью руками наших восьмиклассников</footer>
+
+  <script>
+    const files = [
+      { file: "azikov.html", author: "Азиков Максим" },
+      { file: "balashov.html", author: "Балашов Владимир" },
+      { file: "beloganov.html", author: "Белоганов Мирослав" },
+      { file: "boyarkina.html", author: "Бояркина Светлана" },
+      { file: "kalsin.html", author: "Кальсин Святогор" },
+      { file: "kuhterin.html", author: "Кухтерин Тимофей" },
+      { file: "muratova.html", author: "Муратова Галия" },
+      { file: "muromcev.html", author: "Муромцев Егор" },
+      { file: "ovechkina.html", author: "Овечкина Елизавета" },
+      { file: "perevoshikov.html", author: "Перевощиков Михаил" },
+      { file: "pronin.html", author: "Пронин Дмитрий" },
+      { file: "pulnikova.html", author: "Пульникова Мария" },
+      { file: "ryabov.html", author: "Рябов Андрей" },
+      { file: "striganov.html", author: "Стриганов Демид" },
+      { file: "teryaev.html", author: "Теряев Артемий" },
+      { file: "filisteeva.html", author: "Филистеева Ксения" },
+      { file: "yayletkan.html", author: "Яйлеткан Мария" }
+      
+    ];
+
+    const grid = document.getElementById("grid");
+
+    if (files.length === 0) {
+      grid.innerHTML = "<p style='grid-column:1/-1;text-align:center;color:#95a5a6;'>Пока нет открыток</p>";
+    } else {
+      files.forEach((item) => {
+        const a = document.createElement("a");
+        a.href = item.file;
+        a.className = "card";
+
+        const author = document.createElement("span");
+        author.className = "author";
+        author.textContent = item.author;
+
+        const hint = document.createElement("span");
+        hint.className = "hint";
+        hint.textContent = "Открыть открытку →";
+
+        a.appendChild(author);
+        a.appendChild(hint);
+        grid.appendChild(a);
+      });
+    }
+  </script>
+
+</body>
+</html>
